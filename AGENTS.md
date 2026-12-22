@@ -14,9 +14,10 @@ Do not add hero banners, cards-as-marketing, drop-shadows, floating/sticky navig
 - Keep all site-wide styles in `src/styles/global.css`, using CSS custom properties.
 - Math must be rendered at build time with `remark-math` and `rehype-katex`.
 - Publications live in `src/data/publications.bib`, are parsed at build time, and expose selectable/copyable BibTeX in native `<details>` blocks.
-- Project records live in `src/data/projects.json`. `scripts/sync_github.py` may populate GitHub metadata; preserve locally curated optional `media` and `demoComponent` fields when syncing.
+- Project records live in `src/data/projects.json`. Academic entries are marked `category: "academic"`; optional personal projects are separately marked `category: "personal"`. Unclassified GitHub repositories must remain off the rendered page. `scripts/sync_github.py` preserves curated `category`, `title`, `summary`, `media`, `demoComponent`, `featured`, and `order` fields.
 - Teaching records are Markdown files in `src/content/teaching/`.
-- The user supplies `public/cv.pdf`; do not generate or fabricate a CV PDF.
+- `public/cv.pdf` is the CV-only extract (pages 2–5) from the user-supplied AER306 application package; never publish the application letter page.
+- `ext_artifacts/` contains development-only source PDFs and notes. It is ignored by Git and must never be staged. Only the user's explicitly selected, renamed public copies under `public/` may be versioned.
 
 ## Content integrity
 

@@ -20,8 +20,8 @@ Navigation order: **Home | Research | Teaching | Projects | CV | Contact**.
 - `/`: short bio, affiliation, key links, and concise Recent/Active list.
 - `/research`: publications parsed at build time from `src/data/publications.bib`; show available PDF/DOI/code links and a native `<details>` BibTeX disclosure for each entry. BibTeX should remain selectable/copyable without JavaScript.
 - `/teaching`: course pages sourced from Markdown in `src/content/teaching/`; support syllabi, notes, and problem sets.
-- `/projects`: projects sourced from `src/data/projects.json`; optional screenshots/videos via `media`, optional interactive demos via `demoComponent`.
-- `/cv`: structured HTML CV and a prominent `/cv.pdf` download link. The actual PDF is owner-provided and must not be fabricated.
+- `/projects`: academic projects sourced from `src/data/projects.json`; optional screenshots/videos via `media`, optional interactive demos via `demoComponent`. A separate secondary Personal Projects and Interests section may show explicitly curated `personal` entries and selected legacy miscellany; unclassified repositories stay hidden.
+- `/cv`: structured HTML CV and a prominent `/cv.pdf` download link. The public PDF is a CV-only extract from the user-supplied AER306 application package; never publish its application letter page.
 - `/contact`: TODO-backed email, Scholar, ORCID, GitHub, and Calendly links.
 
 No biographical facts, publications, project details, affiliations, or dates should be invented. Empty content is preferable to plausible-looking fake content.
@@ -33,7 +33,7 @@ No biographical facts, publications, project details, affiliations, or dates sho
 - Zero client-side JavaScript on standard pages. Any interactive demo code belongs strictly in `src/components/demos/` and is reachable only from the projects page that mounts it.
 - Build-time math via `remark-math` and `rehype-katex`.
 - BibTeX parsing is build-time only.
-- GitHub metadata sync uses `scripts/sync_github.py`, with curated media/demo metadata preserved.
+- GitHub metadata sync uses `scripts/sync_github.py`, preserving curated categories, titles, summaries, media, demo names, featured flags, and ordering. The original source PDFs and audit notes remain in ignored `ext_artifacts/`; only explicitly selected public assets belong under `public/`.
 
 ## Verification checklist
 

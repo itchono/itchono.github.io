@@ -14,6 +14,7 @@ export interface Project {
   language?: string | null;
   media?: ProjectMedia[];
   demoComponent?: string;
+  category?: 'academic' | 'personal';
   featured?: boolean;
   order?: number;
 }

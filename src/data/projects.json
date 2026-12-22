@@ -1,1 +1,160 @@
-[]
+[
+  {
+    "name": "wota-tools",
+    "description": "A collection of tools for wotagei projects",
+    "url": "https://github.com/itchono/wota-tools",
+    "language": "Python"
+  },
+  {
+    "name": "lpvrv",
+    "description": "LPV Rendezvous",
+    "url": "https://github.com/itchono/lpvrv",
+    "language": "Python",
+    "category": "academic",
+    "title": "Robust spacecraft formation flying in elliptical orbits",
+    "summary": "Simulation code for LPV H-infinity and related formation-flying controllers in elliptical orbits.",
+    "order": 1
+  },
+  {
+    "name": "aer1503_project",
+    "description": "My AER1503 project on Q-law augmented trajectory optimization",
+    "url": "https://github.com/itchono/aer1503_project",
+    "language": "Python",
+    "category": "academic",
+    "title": "Energy-optimal low-thrust elliptical orbit transfers",
+    "summary": "AER1503 project code for using feedback guidance laws to initialize trajectory optimization for many-revolution transfers.",
+    "order": 2
+  },
+  {
+    "name": "itchono",
+    "description": "Front page of profile",
+    "url": "https://github.com/itchono/itchono",
+    "language": null
+  },
+  {
+    "name": "SLyGA",
+    "description": "[Conference Paper at ASC 2024] Feedback orbital transfer guidance for solar sails - Solar Lyapunov Guidance Algorithm",
+    "url": "https://github.com/itchono/SLyGA",
+    "language": "MATLAB",
+    "category": "academic",
+    "title": "Solar Lyapunov Guidance Algorithm (MATLAB)",
+    "summary": "MATLAB implementation of the solar-sail feedback guidance method developed for the undergraduate thesis.",
+    "order": 3
+  },
+  {
+    "name": "itchono.github.io",
+    "description": "GitHub Website",
+    "url": "https://github.com/itchono/itchono.github.io",
+    "language": "HTML"
+  },
+  {
+    "name": "defaults",
+    "description": "Default files for various purposes",
+    "url": "https://github.com/itchono/defaults",
+    "language": "TeX"
+  },
+  {
+    "name": "cshanty",
+    "description": "Solar sailing, slightly speedier.",
+    "url": "https://github.com/itchono/cshanty",
+    "language": "C",
+    "category": "academic",
+    "title": "Solar-sail guidance (C)",
+    "summary": "Higher-performance C reimplementation, with a Python wrapper, of the undergraduate solar-sail thesis code.",
+    "order": 5
+  },
+  {
+    "name": "qlipper",
+    "description": "[Conference Paper at SFM 2025] Multibody feedback guidance for Earth-Moon transfers using blended Q-laws",
+    "url": "https://github.com/itchono/qlipper",
+    "language": "Python",
+    "category": "academic",
+    "title": "Q-law solar-sail guidance (Python)",
+    "summary": "Python implementation extending the undergraduate solar-sail guidance work, with JAX-based automatic differentiation and compilation.",
+    "order": 4
+  },
+  {
+    "name": "comrade-next",
+    "description": "The next rewrite of my personal Discord bot.",
+    "url": "https://github.com/itchono/comrade-next",
+    "language": "Python"
+  },
+  {
+    "name": "trajectorize",
+    "description": "A tool for planning flights from one celestial body in KSP to another",
+    "url": "https://github.com/itchono/trajectorize",
+    "language": "Python",
+    "category": "personal",
+    "title": "Kerbal Space Program trajectory optimizer",
+    "summary": "A patched-conics trajectory-planning tool for Kerbal Space Program, with C-accelerated computation and a Python interface.",
+    "order": 2
+  },
+  {
+    "name": "geopardie",
+    "description": "Family Feud = Jeopardy",
+    "url": "https://github.com/itchono/geopardie",
+    "language": "Python"
+  },
+  {
+    "name": "orbits-in-browser",
+    "description": "Experiments with running orbital mechanics tools in a browser.",
+    "url": "https://github.com/itchono/orbits-in-browser",
+    "language": "HTML",
+    "category": "personal",
+    "title": "Orbital mechanics in the browser",
+    "summary": "Experiments with running Python analysis tools and WebAssembly builds of C programs in a browser.",
+    "order": 3
+  },
+  {
+    "name": "destroyer",
+    "description": "A Discord bot to track your DDD progress, featuring a leaderboard",
+    "url": "https://github.com/itchono/destroyer",
+    "language": "Python"
+  },
+  {
+    "name": "gravity-assist-flyby-optimizer",
+    "description": "Simulator and solver to generate multi-flyby gravity assist mission trajectories to various bodies in the solar system.",
+    "url": "https://github.com/itchono/gravity-assist-flyby-optimizer",
+    "language": "Python",
+    "category": "personal",
+    "title": "Gravity-assist flyby optimizer",
+    "summary": "Personal project exploring low-fuel interplanetary flyby trajectories, using a custom solar-system model and C-accelerated calculations.",
+    "order": 1
+  },
+  {
+    "name": "Engsci-Bot",
+    "description": "Bot for the Engineering Science class of 2T3 Discord Server",
+    "url": "https://github.com/itchono/Engsci-Bot",
+    "language": "Python"
+  },
+  {
+    "name": "wumbodb",
+    "description": "A CRUD database, on Discord???",
+    "url": "https://github.com/itchono/wumbodb",
+    "language": "Python"
+  },
+  {
+    "name": "schrodingerscatornot",
+    "description": "Schrodinger's Cat or Not? A classifier for determining whether a bipartite system is in an entangled state or not",
+    "url": "https://github.com/itchono/schrodingerscatornot",
+    "language": "Jupyter Notebook"
+  },
+  {
+    "name": "dawn-of-dominion",
+    "description": "A continuation of a game I developed in Grade 10 for school, reimagined in JavaScript.",
+    "url": "https://github.com/itchono/dawn-of-dominion",
+    "language": "JavaScript"
+  },
+  {
+    "name": "Electric-Atoms",
+    "description": "Projects for controlling high precision AMO physics experiments",
+    "url": "https://github.com/itchono/Electric-Atoms",
+    "language": "Python"
+  },
+  {
+    "name": "altair",
+    "description": "Drawing Tool for use with Comrade's Broken Picture Phone",
+    "url": "https://github.com/itchono/altair",
+    "language": "JavaScript"
+  }
+]

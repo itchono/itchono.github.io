@@ -5,26 +5,31 @@ import projectsData from '../data/projects.json';
 import type { Project } from '../data/projects';
 
 const projects = projectsData as unknown as Project[];
+const sortByOrder = (left: Project, right: Project) => (left.order ?? 999) - (right.order ?? 999);
+const academicProjects = projects.filter((project) => project.category === 'academic').sort(sortByOrder);
+const personalProjects = projects.filter((project) => project.category === 'personal').sort(sortByOrder);
 ---
-<BaseLayout title="Projects | TODO: Name" currentPath="/projects">
+<BaseLayout title="Projects | Mingde Yin" currentPath="/projects" description="Selected academic software and personal projects by Mingde Yin.">
   <h1>Projects</h1>
-  <p>TODO: Add a short introduction to your research software and other projects.</p>
-  {projects.length === 0 ? (
-    <p class="small-note">TODO: Curate projects in <code>src/data/projects.json</code> or sync public GitHub metadata.</p>
+  <p>Selected software and technical projects. Repository links lead to source code and additional documentation.</p>
+
+  <h2>Academic projects</h2>
+  {academicProjects.length === 0 ? (
+    <p>No academic projects have been added yet.</p>
   ) : (
     <ul>
-      {projects.map((project) => (
+      {academicProjects.map((project) => (
         <li>
-          <h2>{project.title ?? project.name}</h2>
-          {project.description && <p>{project.description}</p>}
+          <h3>{project.title ?? project.name}</h3>
           {project.summary && <p>{project.summary}</p>}
-          <p><a href={project.url}>Repository</a></p>
+          {project.description && <p class="small-note">GitHub: {project.description}</p>}
+          <p><a href={project.url}>Repository</a>{project.language && <> · {project.language}</>}</p>
           {project.media?.map((media) => (
             <figure class="project-media">
               {media.kind === 'video' ? (
                 <video controls preload="metadata" aria-label={media.alt}>
                   <source src={media.src} />
-                  TODO: Your browser does not support embedded video.
+                  Your browser does not support embedded video.
                 </video>
               ) : (
                 <img src={media.src} alt={media.alt} loading="lazy" />
@@ -37,4 +42,20 @@ const projects = projectsData as unknown as Project[];
       ))}
     </ul>
   )}
+
+  <hr />
+  <h2>Personal projects and interests</h2>
+  <p>Outside academic work, I enjoy cooking and occasionally build smaller web projects. This section is separate from the academic project list.</p>
+  {personalProjects.length > 0 && (
+    <ul>
+      {personalProjects.map((project) => (
+        <li>
+          <strong>{project.title ?? project.name}</strong>
+          {project.summary && <> — {project.summary}</>}
+          {' '}<a href={project.url}>Repository</a>
+        </li>
+      ))}
+    </ul>
+  )}
+  <p>More playful experiments—including a compliment generator, cipher, Conway’s Game of Life, and other small web projects—remain at <a href="https://mingdey.in/misc/">the older miscellany page</a>.</p>
 </BaseLayout>

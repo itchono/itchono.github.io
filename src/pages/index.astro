@@ -1,18 +1,39 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Home | TODO: Name" currentPath="/" description="TODO: A short academic biography.">
-  <h1>TODO: Name</h1>
-  <p>TODO: Add a concise biography, research interests, and current affiliation.</p>
+<BaseLayout title="Mingde Yin" currentPath="/" description="Mingde Yin's academic website: spacecraft dynamics, guidance, and mission design.">
+  <h1>Mingde Yin</h1>
+  <figure class="profile-photo">
+    <img src="/images/profile.jpg" alt="Portrait of Mingde Yin" width="150" height="150" />
+  </figure>
+  <p>I am a PhD student at the University of Toronto Institute for Aerospace Studies (UTIAS), working on spacecraft trajectory design and optimization. My current research concerns low-thrust guidance and mission planning for multi-target space-debris removal.</p>
+  <p>My background includes spacecraft dynamics and control, orbital mechanics, numerical optimization, and nanosatellite mission analysis.</p>
+  <p>Affiliation: <a href="https://www.utias.utoronto.ca/">University of Toronto Institute for Aerospace Studies</a>, University of Toronto.</p>
+  <p>Links: <a href="/cv/">CV</a> · <a href="https://scholar.google.ca/citations?user=UHE0jioAAAAJ">Google Scholar</a> · <a href="https://github.com/itchono">GitHub</a> · <a href="mailto:mingdeyin@gmail.com">Email</a></p>
 
-  <h2>About</h2>
-  <p>TODO: Add a short introduction in your own words.</p>
-  <p>Affiliation: <span class="metadata">TODO: Department, institution, and location</span></p>
-  <p>Key links: TODO: Add only links you want to share publicly.</p>
+  <section aria-labelledby="photo-gallery-title">
+    <h2 id="photo-gallery-title">Selected photographs</h2>
+    <div class="home-gallery">
+      <figure>
+        <img src="/images/astro_1.jpg" alt="A night-sky photograph by Mingde Yin." width="1800" height="2390" />
+        <figcaption>Astrophotography</figcaption>
+      </figure>
+      <figure>
+        <img src="/images/spaceryde_1.jpg" alt="Mingde beside a SpaceRyde orbital rocket." width="1800" height="2390" />
+        <figcaption>SpaceRyde launch vehicle</figcaption>
+      </figure>
+      <figure>
+        <img src="/images/astronaut_esa.jpg" alt="Mingde with ESA astronaut Roberto Vittori." width="1816" height="2422" />
+        <figcaption>With ESA astronaut Roberto Vittori</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <hr />
   <h2>Recent / Active</h2>
   <ul>
-    <li>TODO: Add a current research, teaching, or community activity.</li>
+    <li>Trajectory design and optimization for swarm-based, many-target space-debris removal.</li>
+    <li>Recent work on low-thrust Q-law guidance, rendezvous, and analytical phasing; see <a href="/research/">Research</a>.</li>
+    <li><a href="/teaching/">AER306 Introduction to Space Flight</a> notes, prepared for Fall 2026.</li>
   </ul>
 </BaseLayout>

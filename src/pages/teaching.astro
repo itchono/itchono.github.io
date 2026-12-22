@@ -2,24 +2,20 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const courses = await getCollection('teaching');
+const courses = (await getCollection('teaching')).sort((a, b) => a.data.title.localeCompare(b.data.title));
 ---
-<BaseLayout title="Teaching | TODO: Name" currentPath="/teaching">
+<BaseLayout title="Teaching | Mingde Yin" currentPath="/teaching" description="Teaching experience and course resources from Mingde Yin.">
   <h1>Teaching</h1>
-  <p>TODO: Add a short teaching statement or overview.</p>
-  {courses.length === 0 ? (
-    <p class="small-note">TODO: Add course Markdown files under <code>src/content/teaching/</code>.</p>
-  ) : (
-    courses.map(async (course) => {
-      const { Content } = await render(course);
-      return (
-        <section aria-labelledby={`course-${course.id}`}>
-          <h2 id={`course-${course.id}`}>{course.data.title}</h2>
-          {course.data.term && <p class="metadata">{course.data.term}</p>}
-          {course.data.syllabus && <p><a href={course.data.syllabus}>Syllabus</a></p>}
-          <Content />
-        </section>
-      );
-    })
-  )}
+  <p>My teaching experience includes engineering mathematics, spacecraft dynamics and control, space-systems design, and aircraft design. Course-specific material and links are listed below.</p>
+  {courses.map(async (course) => {
+    const { Content } = await render(course);
+    return (
+      <section aria-labelledby={`course-${course.id}`}>
+        <h2 id={`course-${course.id}`}>{course.data.title}</h2>
+        {course.data.term && <p class="metadata">{course.data.term}</p>}
+        {course.data.syllabus && <p><a href={course.data.syllabus}>Syllabus</a></p>}
+        <Content />
+      </section>
+    );
+  })}
 </BaseLayout>

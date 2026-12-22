@@ -1,16 +1,53 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="CV | TODO: Name" currentPath="/cv">
+<BaseLayout title="CV | Mingde Yin" currentPath="/cv" description="Academic curriculum vitae of Mingde Yin.">
   <h1>Curriculum Vitae</h1>
-  <p><a href="/cv.pdf" download>Download the PDF version</a> <span class="small-note">(TODO: add the owner-provided file at <code>public/cv.pdf</code>)</span></p>
+  <p><a href="/cv.pdf" download><strong>Download the PDF CV</strong></a></p>
+
+  <h2>Research interests</h2>
+  <p>Spacecraft dynamics and control; trajectory optimization and mission planning; space-debris management; multi-target orbital rendezvous; perturbation-aware low-Earth-orbit guidance.</p>
 
   <h2>Education</h2>
-  <ul><li>TODO: Add degree, institution, and dates.</li></ul>
+  <ul>
+    <li><strong>PhD in Aerospace Engineering</strong>, University of Toronto Institute for Aerospace Studies, September 2024–April 2029 (expected). Supervisor: Christopher J. Damaren. Thesis: <em>Trajectory Design and Optimization for Multi-Target Space Debris Removal</em>.</li>
+    <li><strong>BASc in Engineering Science, Aerospace Engineering</strong>, University of Toronto, September 2019–April 2024. Cumulative average: 94.6%; cGPA: 4.00/4.00. Undergraduate thesis: <em>A Feedback Guidance Law for Multi-Revolution Planetocentric Orbital Maneuvering of Solar Sail Spacecraft by Lyapunov Methods</em>.</li>
+  </ul>
 
-  <h2>Appointments</h2>
-  <ul><li>TODO: Add academic appointments and dates.</li></ul>
+  <h2>Research</h2>
+  <ul>
+    <li><strong>Multi-target space-debris removal trajectory design</strong>, UTIAS, September 2024–present. Developing computationally efficient continuous-thrust trajectory and mission-planning methods for multiple chaser spacecraft visiting many debris targets in low Earth orbit.</li>
+    <li><strong>Cislunar trajectory design</strong>, UTIAS, July 2024–January 2025. Developed blended feedback guidance for preliminary low-thrust transfers from Earth orbit to low lunar orbit; presented at the 2025 AAS/AIAA Space Flight Mechanics Meeting.</li>
+    <li><strong>Solar-sail guidance</strong>, UTIAS, August 2023–April 2024. Developed QUAIL, a Q-law-based guidance method for multi-revolution planetocentric solar-sail transfers; related journal article published in 2025.</li>
+    <li><strong>Computational microfluidics</strong>, University of Toronto, May–August 2021. Validated a low-Reynolds-number suspension-flow model with CFD.</li>
+    <li><strong>Atomic spectroscopy</strong>, University of Toronto, May–August 2020. Designed magnetic shielding and modeled fields for a hydrogen-spectroscopy experiment.</li>
+  </ul>
 
-  <h2>Selected service and honors</h2>
-  <ul><li>TODO: Add entries, if applicable.</li></ul>
+  <h2>Professional and team experience</h2>
+  <ul>
+    <li><strong>Guidance, Navigation, and Controls Student</strong>, MDA Space, March–August 2023 and June–August 2024. Work included computer-vision-based navigation and anomaly-detection research for space systems.</li>
+    <li><strong>Launch Vehicle and Launch Platform Systems Development</strong>, SpaceRyde, May 2022–February 2023. Contributed to launch-vehicle trajectory and mass modeling, balloon-platform attitude control, avionics integration, and flight testing.</li>
+    <li><strong>Orbit Subsystem Lead, FINCH mission</strong>, University of Toronto Aerospace Team Space Systems Division, March 2020–December 2022. Led a team of eight in orbit selection and mission analysis for a 3U CubeSat.</li>
+  </ul>
+
+  <h2>Teaching</h2>
+  <ul>
+    <li><strong>AER406 — Aircraft Design</strong>, Teaching Assistant, Spring 2026.</li>
+    <li><strong>AER407 — Space Systems Design</strong>, Teaching Assistant, Fall 2025.</li>
+    <li><strong>ESC103 — Engineering Mathematics and Computation</strong>, Teaching Assistant, Fall 2023, 2024, and 2025.</li>
+    <li><strong>AER506 — Spacecraft Dynamics and Control</strong>, Teaching Assistant, Fall 2024.</li>
+    <li><strong>AER306 — Introduction to Space Flight</strong>, prepared course notes, Fall 2026. <a href="/teaching/aer306-fall-2026-notes.pdf">Download notes</a>.</li>
+  </ul>
+
+  <h2>Selected awards and fellowships</h2>
+  <ul>
+    <li>NSERC Canada Graduate Scholarship — Master’s (2025).</li>
+    <li>Gaye and Drake Andrews Scholarship (2025).</li>
+    <li>Queen Elizabeth II Graduate Scholarship in Science and Technology (2024).</li>
+    <li>Engineering Science Award of Excellence (2024).</li>
+    <li>University of Toronto Scholar — Sterling (2022).</li>
+    <li>NSERC Undergraduate Summer Research Award (2021); ESROP — U of T fellowship (2020).</li>
+  </ul>
+
+  <p>For publications and research reports, see <a href="/research/">Research</a>. The downloadable CV contains the fuller publication list and additional details.</p>
 </BaseLayout>

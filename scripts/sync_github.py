@@ -18,7 +18,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS_PATH = ROOT / "src" / "data" / "projects.json"
-PRESERVED_FIELDS = ("title", "summary", "media", "demoComponent", "featured", "order")
+PRESERVED_FIELDS = ("title", "summary", "media", "demoComponent", "category", "featured", "order")
 
 
 def fetch_repositories(owner: str, include_forks: bool, include_archived: bool) -> list[dict]:

@@ -7,7 +7,11 @@ interface Props {
   currentPath: string;
 }
 
-const { title, description = 'Academic website — content to be added.', currentPath } = Astro.props;
+const {
+  title,
+  description = 'Mingde Yin — spacecraft dynamics, guidance, and mission design.',
+  currentPath,
+} = Astro.props;
 const navigation = [
   { label: 'Home', href: '/' },
   { label: 'Research', href: '/research' },
@@ -27,8 +31,8 @@ const navigation = [
   </head>
   <body>
     <header>
-      <p class="site-title"><a href="/">TODO: Name</a></p>
-      <p class="small-note">TODO: Affiliation</p>
+      <p class="site-title"><a href="/">Mingde Yin</a></p>
+      <p class="small-note">University of Toronto Institute for Aerospace Studies</p>
     </header>
     <nav class="site-nav" aria-label="Main navigation">
       <ul>
@@ -47,7 +51,7 @@ const navigation = [
     </main>
     <hr />
     <footer>
-      <p class="small-note">TODO: Add a brief footer note or last-updated date.</p>
+      <p class="small-note">Mingde Yin · University of Toronto Institute for Aerospace Studies</p>
     </footer>
   </body>
 </html>
