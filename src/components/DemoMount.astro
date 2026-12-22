@@ -1,0 +1,18 @@
+---
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const demos = import.meta.glob('./demos/*.astro', { eager: true });
+const modulePath = `./demos/${name}.astro`;
+const module = demos[modulePath] as { default?: any } | undefined;
+const Demo = module?.default;
+---
+{Demo ? (
+  <section aria-label="Interactive project demonstration">
+    <Demo />
+  </section>
+) : (
+  <p class="small-note">TODO: Add <code>src/components/demos/{name}.astro</code> to provide this demonstration.</p>
+)}

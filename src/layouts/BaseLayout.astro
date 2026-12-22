@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath: string;
+}
+
+const { title, description = 'Academic website — content to be added.', currentPath } = Astro.props;
+const navigation = [
+  { label: 'Home', href: '/' },
+  { label: 'Research', href: '/research' },
+  { label: 'Teaching', href: '/teaching' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'CV', href: '/cv' },
+  { label: 'Contact', href: '/contact' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header>
+      <p class="site-title"><a href="/">TODO: Name</a></p>
+      <p class="small-note">TODO: Affiliation</p>
+    </header>
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul>
+        {navigation.map((item) => (
+          <li>
+            <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <hr />
+    <main id="main-content">
+      <slot />
+    </main>
+    <hr />
+    <footer>
+      <p class="small-note">TODO: Add a brief footer note or last-updated date.</p>
+    </footer>
+  </body>
+</html>

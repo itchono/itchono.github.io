@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DemoMount from '../components/DemoMount.astro';
+import projectsData from '../data/projects.json';
+import type { Project } from '../data/projects';
+
+const projects = projectsData as unknown as Project[];
+---
+<BaseLayout title="Projects | TODO: Name" currentPath="/projects">
+  <h1>Projects</h1>
+  <p>TODO: Add a short introduction to your research software and other projects.</p>
+  {projects.length === 0 ? (
+    <p class="small-note">TODO: Curate projects in <code>src/data/projects.json</code> or sync public GitHub metadata.</p>
+  ) : (
+    <ul>
+      {projects.map((project) => (
+        <li>
+          <h2>{project.title ?? project.name}</h2>
+          {project.description && <p>{project.description}</p>}
+          {project.summary && <p>{project.summary}</p>}
+          <p><a href={project.url}>Repository</a></p>
+          {project.media?.map((media) => (
+            <figure class="project-media">
+              {media.kind === 'video' ? (
+                <video controls preload="metadata" aria-label={media.alt}>
+                  <source src={media.src} />
+                  TODO: Your browser does not support embedded video.
+                </video>
+              ) : (
+                <img src={media.src} alt={media.alt} loading="lazy" />
+              )}
+              {media.caption && <figcaption>{media.caption}</figcaption>}
+            </figure>
+          ))}
+          {project.demoComponent && <DemoMount name={project.demoComponent} />}
+        </li>
+      ))}
+    </ul>
+  )}
+</BaseLayout>
