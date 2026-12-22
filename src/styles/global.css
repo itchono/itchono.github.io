@@ -2,22 +2,40 @@
 @import 'katex/dist/katex.min.css';
 :root {
   color-scheme: light dark;
-  --page-bg: #fff;
-  --page-fg: #171717;
-  --muted-fg: #444;
+  --page-bg: #fffdf7;
+  --page-fg: #171715;
+  --muted-fg: #454239;
   --link: #0044aa;
   --visited-link: #551a8b;
-  --rule: #777;
-  --code-bg: #f2f2f2;
+  --rule: #827e73;
+  --code-bg: #f1eee5;
   --focus: #a33b00;
   --measure: 74ch;
   --page-gutter: 1.25rem;
 }
 
+html.misc-theme {
+  --page-bg: #f2eadc;
+  --page-fg: #211d18;
+  --muted-fg: #4a433a;
+  --rule: #857b6c;
+  --code-bg: #e9dfcf;
+}
+
+@media (prefers-color-scheme: dark) {
+  html.misc-theme {
+    --page-bg: #1b1814;
+    --page-fg: #f1ece3;
+    --muted-fg: #c9c0b3;
+    --rule: #857b6c;
+    --code-bg: #29241e;
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --page-bg: #111;
-    --page-fg: #ededed;
+    --page-bg: #11110f;
+    --page-fg: #ededeb;
     --muted-fg: #c4c4c4;
     --link: #8db9ff;
     --visited-link: #d3a5ff;
@@ -80,19 +98,52 @@ time,
   font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 }
 
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+}
+
+.site-identity {
+  min-width: 0;
+}
+
+.site-identity .small-note {
+  margin: 0.3rem 0 0;
+}
+
 .site-title {
   margin: 0;
   font-size: 1.5rem;
   line-height: 1.25;
 }
 
+.site-secondary-link {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.site-secondary-link a {
+  text-decoration: none;
+  border-bottom: 1px dotted currentColor;
+}
+
 .site-nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  gap: 0.25rem 0.65rem;
   margin: 1rem 0;
   padding: 0;
   list-style: none;
+}
+
+.site-nav li + li::before {
+  content: '|';
+  margin-right: 0.65rem;
+  color: var(--muted-fg);
 }
 
 .site-nav a[aria-current='page'] {
@@ -222,6 +273,55 @@ summary {
   color: var(--muted-fg);
   font-size: 0.9rem;
   line-height: 1.35;
+}
+
+.misc-header > p {
+  margin-block: 0.25rem;
+}
+
+.misc-tools label {
+  display: block;
+  margin-block: 0.65rem 0.25rem;
+  font-weight: 700;
+}
+
+.misc-tools input,
+.misc-tools textarea,
+.misc-tools button {
+  max-width: 100%;
+  font: inherit;
+}
+
+.misc-tools input[type='number'] {
+  width: 7ch;
+  padding: 0.2rem;
+}
+
+.misc-tools textarea {
+  display: block;
+  width: min(100%, 56ch);
+  padding: 0.45rem;
+  border: 1px solid var(--rule);
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+
+.misc-tools button {
+  padding: 0.2rem 0.5rem;
+  color: var(--page-fg);
+}
+
+.misc-tools .tool-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0.5rem;
+}
+
+.misc-result {
+  min-height: 1.55em;
+  font-style: italic;
 }
 
 .katex-display {

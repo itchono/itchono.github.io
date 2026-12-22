@@ -1,0 +1,34 @@
+---
+import '../styles/global.css';
+import { getSiteLastEdited } from '../utils/site-last-edited';
+
+interface Props {
+  title?: string;
+}
+
+const { title = "Mingde's miscellany" } = Astro.props;
+const lastEdited = getSiteLastEdited();
+---
+<!doctype html>
+<html lang="en" class="misc-theme">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Personal experiments and small web projects by Mingde Yin." />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="misc-header">
+      <p class="small-note">Mingde Yin · personal miscellany</p>
+      <p><a href="/">← Back to the academic site</a></p>
+    </header>
+    <hr />
+    <main id="main-content">
+      <slot />
+    </main>
+    <hr />
+    <footer>
+      <p class="small-note">Last edited <time datetime={lastEdited.datetime}>{lastEdited.label}</time> · <a href="/">Academic home</a></p>
+    </footer>
+  </body>
+</html>

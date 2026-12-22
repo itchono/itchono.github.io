@@ -10,12 +10,13 @@ Do not add hero banners, cards-as-marketing, drop-shadows, floating/sticky navig
 
 - Astro must remain in static output mode.
 - Standard pages must ship zero client-side JavaScript. Do not add hydration directives or scripts to the shared layout or standard pages.
-- Keep any interactive Canvas/JavaScript/WebAssembly demo implementation under `src/components/demos/`. Mount a demo only from the projects route that names it; do not make standard routes import demo code.
-- Keep all site-wide styles in `src/styles/global.css`, using CSS custom properties.
+- Keep interactive Canvas/JavaScript/WebAssembly demos and tools under `src/components/demos/`. Mount project demos only from `/projects/`; the dedicated `/misc/` sub-site may import its own tools. Do not let demo code enter the shared layout or the six standard academic routes.
+- Keep all site-wide styles in `src/styles/global.css`, using CSS custom properties. The secondary `/misc/` page may have its own theme via scoped CSS variables in this same file.
 - Math must be rendered at build time with `remark-math` and `rehype-katex`.
 - Publications live in `src/data/publications.bib`, are parsed at build time, and expose selectable/copyable BibTeX in native `<details>` blocks.
 - Project records live in `src/data/projects.json`. Academic entries are marked `category: "academic"`; optional personal projects are separately marked `category: "personal"`. Unclassified GitHub repositories must remain off the rendered page. `scripts/sync_github.py` preserves curated `category`, `title`, `summary`, `media`, `demoComponent`, `featured`, and `order` fields.
 - Teaching records are Markdown files in `src/content/teaching/`.
+- The footer's “Last edited” date is computed at build time from Git history and dirty source-file mtimes, with a source-file mtime fallback when Git metadata is unavailable. Do not add a browser script for it.
 - `public/cv.pdf` is the CV-only extract (pages 2–5) from the user-supplied AER306 application package; never publish the application letter page.
 - `ext_artifacts/` contains development-only source PDFs and notes. It is ignored by Git and must never be staged. Only the user's explicitly selected, renamed public copies under `public/` may be versioned.
 
@@ -29,6 +30,6 @@ Before declaring a change complete:
 
 1. Run `npm run build` and resolve build errors.
 2. Run `npm run check` when practical.
-3. Inspect the built HTML for all six routes and ensure ordinary pages contain no client-side script bundles.
+3. Inspect the built HTML for the six academic routes and ensure they contain no client-side script bundles. `/misc/` is the explicit exception and may load its own isolated tools.
 4. Check rendered pages at desktop `1280x800` and mobile `390x844` for horizontal overflow. If using a browser test, assert `document.documentElement.scrollWidth <= window.innerWidth` at both viewports for every route.
 5. Confirm the page remains one column, readable without JavaScript, and respects reduced visual complexity (no motion or decorative framework UI).

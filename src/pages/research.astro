@@ -62,12 +62,13 @@ const authorName = (author: NonNullable<Publication['author']>[number]) =>
 <BaseLayout title="Research | Mingde Yin" currentPath="/research" description="Research interests, publications, and reports by Mingde Yin.">
   <h1>Research</h1>
   <p>My research focuses on spacecraft trajectory design and guidance, with particular interest in low-thrust methods, rendezvous, and multi-target mission planning.</p>
+  <p class="small-note">On this page: <a href="#research-program">Current research</a> | <a href="#publications">Publications</a> | <a href="#thesis-reports">Thesis and reports</a></p>
 
-  <h2>Current research</h2>
+  <h2 id="research-program">Current research</h2>
   <p>My doctoral research studies trajectory design and mission planning for swarm-based, many-target space-debris removal in low Earth orbit. The work combines continuous-thrust rendezvous guidance, estimates of trajectory time and propellant cost, and assignment and sequencing methods for planning many-target missions. Current work also considers perturbation effects and mission-level trade-offs.</p>
   <p>The project developed from single-chaser, many-target planning toward missions involving multiple chaser spacecraft and many debris targets. The overview and technical development are described in the linked doctoral committee reports.</p>
 
-  <h2>Publications</h2>
+  <h2 id="publications">Publications</h2>
   {publications.length === 0 ? (
     <p>There are no bibliography entries yet.</p>
   ) : (
@@ -84,7 +85,7 @@ const authorName = (author: NonNullable<Publication['author']>[number]) =>
           ? `${parsedAuthors.slice(0, 3).join(', ')}, et al.`
           : `${parsedAuthors.join(', ')}${hasOthers ? ' et al.' : ''}`;
         return (
-          <li>
+          <li id={publication.id}>
             <strong>{publication.title ?? 'Untitled publication'}</strong>
             {authors && <> — {authors}</>}
             {publication['container-title'] && <>. <em>{publication['container-title']}</em></>}
@@ -108,7 +109,7 @@ const authorName = (author: NonNullable<Publication['author']>[number]) =>
     </ol>
   )}
 
-  <h2>Thesis and research reports</h2>
+  <h2 id="thesis-reports">Thesis and research reports</h2>
   <ul>
     <li><strong>Undergraduate thesis:</strong> <em>A Feedback Guidance Law for Multi-Revolution Planetocentric Orbital Maneuvering of Solar Sail Spacecraft by Lyapunov Methods</em> (2024). <a href="/thesis/mingde-yin-basc-thesis.pdf">Download thesis</a>.</li>
     <li><strong>Doctoral Evaluation Committee Report:</strong> <em>Trajectory Design for Swarm-Based Many-Target Space Debris Removal</em> (February 2026). <a href="/research/reports/dec-report-2026-02.pdf">Download report</a>.</li>

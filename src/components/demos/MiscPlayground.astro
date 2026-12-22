@@ -1,0 +1,102 @@
+<section class="misc-tools" aria-labelledby="compliment-heading">
+  <h2 id="compliment-heading">Compliment generator</h2>
+  <p>A small, silly button from the old miscellany page.</p>
+  <p id="compliment-result" class="misc-result" aria-live="polite">Press the button for a compliment.</p>
+  <div class="tool-controls">
+    <button id="generate-compliment" type="button">Generate a compliment</button>
+    <button id="copy-compliment" type="button" disabled>Copy</button>
+  </div>
+  <p id="compliment-status" class="small-note" role="status"></p>
+
+  <hr />
+  <h2 id="cipher-heading">Cipher</h2>
+  <p>Each word is reversed, then ASCII letters are transformed with a keyed, symmetric substitution. Apply the same key again to reverse the operation.</p>
+  <label for="cipher-key">Key (integer)</label>
+  <input id="cipher-key" type="number" value="0" step="1" />
+  <label for="cipher-input">Text</label>
+  <textarea id="cipher-input" rows="4" spellcheck="false"></textarea>
+  <div class="tool-controls">
+    <button id="transform-text" type="button">Transform</button>
+    <button id="copy-cipher" type="button" disabled>Copy result</button>
+  </div>
+  <label for="cipher-output">Result</label>
+  <textarea id="cipher-output" rows="4" readonly aria-live="polite" spellcheck="false"></textarea>
+  <p id="cipher-status" class="small-note" role="status"></p>
+</section>
+
+<script>
+  const compliments = [
+    'You are awesome.',
+    'You are amazing.',
+    'You make me happy.',
+    'I love talking to you.',
+    'You always make me smile.',
+    'Your smile can light up the whole room.',
+    'You are so funny.',
+    'I believe in you.',
+    'You are a really great person to talk to.',
+    'Jokes are always funnier when you tell them.',
+    'I trust you.',
+    'You are so understanding.',
+    'You look really good today.',
+    'I appreciate everything you do.',
+  ];
+
+  const complimentResult = document.querySelector<HTMLElement>('#compliment-result');
+  const complimentStatus = document.querySelector<HTMLElement>('#compliment-status');
+  const copyCompliment = document.querySelector<HTMLButtonElement>('#copy-compliment');
+  let currentCompliment = '';
+
+  document.querySelector<HTMLButtonElement>('#generate-compliment')?.addEventListener('click', () => {
+    currentCompliment = compliments[Math.floor(Math.random() * compliments.length)];
+    if (complimentResult) complimentResult.textContent = currentCompliment;
+    if (copyCompliment) copyCompliment.disabled = false;
+    if (complimentStatus) complimentStatus.textContent = '';
+  });
+
+  async function copyToClipboard(text: string, status: HTMLElement | null) {
+    if (!text || !status) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = 'Copied to clipboard.';
+    } catch {
+      status.textContent = 'Clipboard access is unavailable here; select and copy the text instead.';
+    }
+  }
+
+  copyCompliment?.addEventListener('click', () => copyToClipboard(currentCompliment, complimentStatus));
+
+  function transformText(text: string, key: number): string {
+    const shift = ((key % 26) + 26) % 26;
+    return text.split(/(\s+)/u).map((token) => {
+      if (!token || /^\s+$/u.test(token)) return token;
+      const reversed = Array.from(token).reverse();
+      if (shift === 0) return reversed.join('');
+      return reversed.map((character) => {
+        const code = character.charCodeAt(0);
+        if (code >= 65 && code <= 90) {
+          return String.fromCharCode(90 - ((code - 65 + shift) % 26));
+        }
+        if (code >= 97 && code <= 122) {
+          return String.fromCharCode(122 - ((code - 97 + shift) % 26));
+        }
+        return character;
+      }).join('');
+    }).join('');
+  }
+
+  const cipherKey = document.querySelector<HTMLInputElement>('#cipher-key');
+  const cipherInput = document.querySelector<HTMLTextAreaElement>('#cipher-input');
+  const cipherOutput = document.querySelector<HTMLTextAreaElement>('#cipher-output');
+  const cipherStatus = document.querySelector<HTMLElement>('#cipher-status');
+  const copyCipher = document.querySelector<HTMLButtonElement>('#copy-cipher');
+
+  document.querySelector<HTMLButtonElement>('#transform-text')?.addEventListener('click', () => {
+    const key = Number.parseInt(cipherKey?.value ?? '0', 10);
+    if (cipherOutput) cipherOutput.value = transformText(cipherInput?.value ?? '', Number.isFinite(key) ? key : 0);
+    if (copyCipher) copyCipher.disabled = !cipherOutput?.value;
+    if (cipherStatus) cipherStatus.textContent = 'Transformation complete.';
+  });
+
+  copyCipher?.addEventListener('click', () => copyToClipboard(cipherOutput?.value ?? '', cipherStatus));
+</script>

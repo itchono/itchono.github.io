@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { getSiteLastEdited } from '../utils/site-last-edited';
 
 interface Props {
   title: string;
@@ -20,6 +21,7 @@ const navigation = [
   { label: 'CV', href: '/cv' },
   { label: 'Contact', href: '/contact' },
 ];
+const lastEdited = getSiteLastEdited();
 ---
 <!doctype html>
 <html lang="en">
@@ -30,9 +32,12 @@ const navigation = [
     <title>{title}</title>
   </head>
   <body>
-    <header>
-      <p class="site-title"><a href="/">Mingde Yin</a></p>
-      <p class="small-note">University of Toronto Institute for Aerospace Studies</p>
+    <header class="site-header">
+      <div class="site-identity">
+        <p class="site-title"><a href="/">Mingde Yin</a></p>
+        <p class="small-note">PhD student · UTIAS, University of Toronto</p>
+      </div>
+      <p class="site-secondary-link"><span class="small-note">Personal:</span> <a href="/misc/">Miscellany</a></p>
     </header>
     <nav class="site-nav" aria-label="Main navigation">
       <ul>
@@ -52,6 +57,7 @@ const navigation = [
     <hr />
     <footer>
       <p class="small-note">Mingde Yin · University of Toronto Institute for Aerospace Studies</p>
+      <p class="small-note">Last edited <time datetime={lastEdited.datetime}>{lastEdited.label}</time></p>
     </footer>
   </body>
 </html>
