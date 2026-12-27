@@ -5,16 +5,21 @@ export interface ProjectMedia {
   caption?: string;
 }
 
+export interface ProjectDocument {
+  src: string;
+  description?: string;
+}
+
 export interface Project {
   name: string;
   title?: string;
-  description?: string | null;
   summary?: string;
   url: string;
   language?: string | null;
   media?: ProjectMedia[];
   demoComponent?: string;
-  category?: 'academic' | 'personal';
+  document?: ProjectDocument;
+  category?: 'coursework' | 'academic' | 'professional';
   featured?: boolean;
   order?: number;
 }

@@ -6,24 +6,28 @@ import type { Project } from '../data/projects';
 
 const projects = projectsData as unknown as Project[];
 const sortByOrder = (left: Project, right: Project) => (left.order ?? 999) - (right.order ?? 999);
+const courseProjects = projects.filter((project) => project.category === 'coursework').sort(sortByOrder);
 const academicProjects = projects.filter((project) => project.category === 'academic').sort(sortByOrder);
-const personalProjects = projects.filter((project) => project.category === 'personal').sort(sortByOrder);
+const professionalProjects = projects.filter((project) => project.category === 'professional').sort(sortByOrder);
 ---
 <BaseLayout title="Projects | Mingde Yin" currentPath="/projects" description="Selected academic software and personal projects by Mingde Yin.">
   <h1>Projects</h1>
   <p>Selected software and technical projects. Repository links lead to source code and additional documentation.</p>
 
-  <h2>Academic projects</h2>
-  {academicProjects.length === 0 ? (
-    <p>No academic projects have been added yet.</p>
+  <p class="small note">On this page: <a href="#course_projects">Course projects</a> | <a href="#professional_projects">Professional projects</a> | <a href="#academic_projects">Academic projects</a></p>
+
+  
+  <h2 id="course_projects">Course projects</h2>
+  {courseProjects.length === 0 ? (
+    <p>No course projects have been added yet.</p>
   ) : (
     <ul>
-      {academicProjects.map((project) => (
+      {courseProjects.map((project) => (
         <li>
           <h3>{project.title ?? project.name}</h3>
           {project.summary && <p>{project.summary}</p>}
-          {project.description && <p class="small-note">GitHub: {project.description}</p>}
           <p><a href={project.url}>Repository</a>{project.language && <> · {project.language}</>}</p>
+          {project.document && <p><a href={project.document.src}>{project.document.description || 'Documentation'}</a></p>}
           {project.media?.map((media) => (
             <figure class="project-media">
               {media.kind === 'video' ? (
@@ -43,19 +47,68 @@ const personalProjects = projects.filter((project) => project.category === 'pers
     </ul>
   )}
 
-  <hr />
-  <h2>Personal projects and interests</h2>
-  <p>Outside academic work, I enjoy cooking and occasionally build smaller web projects. This section is separate from the academic project list.</p>
-  {personalProjects.length > 0 && (
+  
+  <h2 id="professional_projects">Professional projects</h2>
+  {professionalProjects.length === 0 ? (
+    <p>No professional projects have been added yet.</p>
+  ) : (
     <ul>
-      {personalProjects.map((project) => (
+      {professionalProjects.map((project) => (
         <li>
-          <strong>{project.title ?? project.name}</strong>
-          {project.summary && <> — {project.summary}</>}
-          {' '}<a href={project.url}>Repository</a>
+          <h3>{project.title ?? project.name}</h3>
+          {project.summary && <p>{project.summary}</p>}
+          <p><a href={project.url}>Repository</a>{project.language && <> · {project.language}</>}</p>
+          {project.document && <p><a href={project.document.src}>{project.document.description || 'Documentation'}</a></p>}
+          {project.media?.map((media) => (
+            <figure class="project-media">
+              {media.kind === 'video' ? (
+                <video controls preload="metadata" aria-label={media.alt}>
+                  <source src={media.src} />
+                  Your browser does not support embedded video.
+                </video>
+              ) : (
+                <img src={media.src} alt={media.alt} loading="lazy" />
+              )}
+              {media.caption && <figcaption>{media.caption}</figcaption>}
+            </figure>
+          ))}
+          {project.demoComponent && <DemoMount name={project.demoComponent} />}
         </li>
       ))}
     </ul>
   )}
-  <p>More playful experiments—including a compliment generator, cipher, Conway’s Game of Life, and other small web projects—remain at <a href="https://mingdey.in/misc/">the older miscellany page</a>.</p>
+
+  <h2 id="academic_projects">Academic projects</h2>
+  {academicProjects.length === 0 ? (
+    <p>No academic projects have been added yet.</p>
+  ) : (
+    <ul>
+      {academicProjects.map((project) => (
+        <li>
+          <h3>{project.title ?? project.name}</h3>
+          {project.summary && <p>{project.summary}</p>}
+          <p><a href={project.url}>Repository</a>{project.language && <> · {project.language}</>}</p>
+          {project.document && <p><a href={project.document.src}>{project.document.description || 'Documentation'}</a></p>}
+          {project.media?.map((media) => (
+            <figure class="project-media">
+              {media.kind === 'video' ? (
+                <video controls preload="metadata" aria-label={media.alt}>
+                  <source src={media.src} />
+                  Your browser does not support embedded video.
+                </video>
+              ) : (
+                <img src={media.src} alt={media.alt} loading="lazy" />
+              )}
+              {media.caption && <figcaption>{media.caption}</figcaption>}
+            </figure>
+          ))}
+          {project.demoComponent && <DemoMount name={project.demoComponent} />}
+        </li>
+      ))}
+    </ul>
+  )}
+
+  
+
+
 </BaseLayout>

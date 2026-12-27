@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const courses = (await getCollection('teaching')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const courses = (await getCollection('teaching')).sort((a, b) => a.data.order - b.data.order);
 ---
 <BaseLayout title="Teaching | Mingde Yin" currentPath="/teaching" description="Teaching experience and course resources from Mingde Yin.">
   <h1>Teaching</h1>

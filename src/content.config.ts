@@ -6,6 +6,7 @@ const teaching = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/teaching' }),
   schema: z.object({
     title: z.string(),
+    order: z.number(),
     term: z.string().optional(),
     syllabus: z.string().optional(),
   }),
