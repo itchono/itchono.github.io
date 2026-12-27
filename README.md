@@ -1,6 +1,6 @@
-# Personal Website
+# Mingde Yin — Academic Website
 
-Personal website for Mingde Yin, built with [Astro](https://astro.build/). The site is hosted on GitHub Pages at <https://mingdey.in/redux>.
+Personal academic website for Mingde Yin, built with [Astro](https://astro.build/) and generated as static HTML. The intended production URL is <https://mingdey.in/>; `.github/workflows/deploy.yaml` builds `main` and deploys it to GitHub Pages with GitHub Actions.
 
 ## Development
 * Read the [Development handoff and beginner's guide](DEVELOPMENT.md) for instructions on how to set up and run the development environment.
