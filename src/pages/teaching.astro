@@ -6,7 +6,7 @@ const courses = (await getCollection('teaching')).sort((a, b) => a.data.title.lo
 ---
 <BaseLayout title="Teaching | Mingde Yin" currentPath="/teaching" description="Teaching experience and course resources from Mingde Yin.">
   <h1>Teaching</h1>
-  <p>My teaching experience includes engineering mathematics, spacecraft dynamics and control, space-systems design, and aircraft design. Course-specific material and links are listed below.</p>
+  <p>I have done a combination of TA work for various courses, and more recently served as an instructor. All of my teaching experience is in the Engineering Science Undergraduate Program.</p>
   {courses.map(async (course) => {
     const { Content } = await render(course);
     return (

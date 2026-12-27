@@ -10,7 +10,7 @@ interface Props {
 
 const {
   title,
-  description = 'Mingde Yin — spacecraft dynamics, guidance, and mission design.',
+  description = 'Mingde Yin\'s Website',
   currentPath,
 } = Astro.props;
 const navigation = [
@@ -56,7 +56,7 @@ const lastEdited = getSiteLastEdited();
     </main>
     <hr />
     <footer>
-      <p class="small-note">Mingde Yin · University of Toronto Institute for Aerospace Studies</p>
+      <p class="small-note">Mingde Yin</p>
       <p class="small-note">Last edited <time datetime={lastEdited.datetime}>{lastEdited.label}</time></p>
     </footer>
   </body>

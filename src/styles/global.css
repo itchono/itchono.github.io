@@ -183,7 +183,7 @@ dd {
   max-width: 100%;
 }
 
-li + li {
+main li + li {
   margin-top: 0.35rem;
 }
 
