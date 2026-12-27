@@ -17,18 +17,18 @@ Astro builds the site to static HTML. The six academic routes ship no browser Ja
 - Baseline commit: `e5f2e1d` — `Candidate 1: complete academic website`.
 - Annotated tag: `candidate-1` (tag message: `Candidate 1`). Git does not allow spaces in tag names, so the tag's name uses a hyphen.
 - The professor-inspired changes and `/misc/` work are committed locally in `90e40e1` — `significant content and style changes`; `candidate-1` remains the earlier design baseline.
-- The local `main` currently tracks `origin/main` of `https://github.com/itchono/website.git`, which is the development repository—not the destination site repository.
-- The intended production repository is `https://github.com/itchono/itchono.github.io.git`. As of 2026-12-27 it has `portfolio-site` and `react-stuff` branches, but no `main` branch. The user intends the new static website to replace the published site and become the default `main` branch.
-- The GitHub account is reachable over SSH from this environment (`ssh -T git@github.com` succeeded); use SSH for the target push if authenticated.
-- The production source setup still needs GitHub Settings updated: set default branch to `main` and Pages build/deploy source to **GitHub Actions**. A Git push alone cannot change those repository settings.
-- `public/CNAME` contains `mingdey.in`; `astro.config.mjs` declares `site: 'https://mingdey.in'`; the generated `dist/CNAME` is correct.
-- `.github/workflows/deploy.yaml` builds with `withastro/action@v6` on pushes to `main` and deploys through `actions/deploy-pages@v5`. Both referenced releases exist. The workflow is ready, but deployment requires Pages source to be set to GitHub Actions.
+- The development repository remote `origin` is `https://github.com/itchono/website.git`; the intended production repository is `https://github.com/itchono/itchono.github.io.git`. Do not confuse the two remotes.
+- Deployment commit `a225e60` (`Prepare GitHub Pages deployment`) was pushed to a newly created `main` branch on `itchono/itchono.github.io` on 2026-12-27. The existing `portfolio-site` and `react-stuff` branches were preserved.
+- As of the last unauthenticated GitHub API check, the target repository's **default branch was still `portfolio-site`**. A git push cannot change the default-branch setting; change it in GitHub repository Settings → General → Default branch → `main`.
+- The production workflow run was triggered by the push: <https://github.com/itchono/itchono.github.io/actions/runs/52068908365>. At the last status check, the build/upload steps had completed successfully and the full workflow was still marked in progress.
+- Verify the repository's Pages deployment source in Settings → Pages. It must be set to **GitHub Actions** for `.github/workflows/deploy.yaml` (`withastro/action@v6` and `actions/deploy-pages@v5`) to publish the artifact. If the run fails because Pages is not configured, select GitHub Actions, then rerun the workflow from the Actions tab.
+- `public/CNAME` contains `mingdey.in`; `astro.config.mjs` declares `site: 'https://mingdey.in'`; the generated `dist/CNAME` is correct. The apex domain resolves to GitHub Pages IPv4 addresses.
 - `ext_artifacts/` is ignored and contains development-only source PDFs and private working notes. Do not stage that folder. The selected, intentionally published copies are under `public/`.
 - Successful checks on 2026-12-27: `npm run check`; `npm run build` (seven static routes); root-relative built asset links resolve; build output contains CNAME and no bundled JS files (the `/misc/` script is inline in its own route).
 
-### Current worktree changes
+### Current working tree
 
-At the last snapshot, the only intentional uncommitted deployment files were `.github/workflows/deploy.yaml` and `public/CNAME`. README and this handoff now include deployment-specific corrections. Run `git status --short --ignored` before staging and keep `ext_artifacts/` ignored.
+The deployment workflow, CNAME, README correction, and this handoff are committed in the current `main` history. Check `git status --short --ignored` before making further changes and keep `ext_artifacts/` ignored.
 
 ## 3. “Guide for dummies”: day-to-day commands
 
