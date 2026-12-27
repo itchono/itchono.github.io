@@ -94,10 +94,10 @@ Review the staged file list before committing, especially because PDFs under `pu
 
 - **Home / research interests / selected photographs / recent work:** `src/pages/index.astro`
 - **Publications:** `src/data/publications.bib`. Add verified BibTeX entries here; PDF/DOI/code links are rendered at build time. Keep paper status precise and do not infer acceptance or publication dates.
-- **Research overview and committee reports:** `src/pages/research.astro`. Report and undergraduate-thesis PDFs are under `public/research/` and `public/thesis/`.
+- **Research overview and undergraduate thesis:** `src/pages/research.astro`; the thesis PDF is under `public/thesis/`. Committee reports are not currently included in the public site.
 - **Teaching:** one Markdown file per course in `src/content/teaching/`. Current files cover AER306, AER406, AER407, AER506, and ESC103. Use frontmatter fields `title`, optional `term`, and optional `syllabus`; put course text and links in the Markdown body.
-- **Academic and personal GitHub projects:** `src/data/projects.json`. The rendered page includes only items with `category: "academic"` or `category: "personal"`; unclassified repositories stay hidden. The sync script preserves category and curation fields, but it rewrites the JSON from GitHub metadata—inspect the diff after running it.
-- **Projects page and personal section:** `src/pages/projects.astro`.
+- **Course, professional, and academic projects:** `src/data/projects.json`. The Projects page renders only entries with `category: "coursework"`, `"professional"`, or `"academic"`; unclassified GitHub repositories stay hidden. The sync script preserves curated fields and categorized local-only projects; inspect the diff after running it.
+- **Projects page:** `src/pages/projects.astro`; categories currently include `coursework`, `professional`, and `academic`. Optional image/video files are stored under `public/` and linked from each project's `media` array using `{ "kind": "image" | "video", "src": "/...", "alt": "...", "caption": "..." }`. Project reports use the optional `document` field; repository URLs are optional for work without public code.
 - **CV:** `src/pages/cv.astro`; downloadable file is `public/cv.pdf`. The PDF is the CV-only extract from pages 2–5 of the AER306 application package; it intentionally excludes the application letter.
 - **Contact links:** `src/pages/contact.astro`.
 - **Personal sub-site:** `src/pages/misc/index.astro`, layout in `src/layouts/MiscLayout.astro`, interactive tools in `src/components/demos/MiscPlayground.astro`.
@@ -117,9 +117,9 @@ No manual date edit is needed. `src/utils/site-last-edited.ts` computes the late
 
 - [x] Candidate 1 baseline is committed and tagged.
 - [x] Main academic routes have identity, research, course, project, CV, and contact content.
-- [x] Public CV-only PDF, AER306 notes, undergraduate thesis, three committee reports, and selected manuscript PDFs are in `public/`.
+- [x] Public CV-only PDF, AER306 notes, undergraduate thesis, selected manuscript PDFs, project reports, images, and videos are in `public/`.
 - [x] ORCID, Scholar, GitHub, LinkedIn, email, and Calendly links are present.
-- [x] Academic GitHub repositories are separated from selected personal projects.
+- [x] Projects are separated into coursework, professional, and academic sections.
 - [x] Profile photo and three-image home gallery are local assets.
 - [x] `/misc/` is linked separately and has working compliment/cipher tools plus links to the old games/interpolator.
 - [x] Automated last-edited date is in both layouts.

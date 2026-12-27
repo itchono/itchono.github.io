@@ -20,7 +20,7 @@ Main navigation order: **Home | Research | Teaching | Projects | CV | Contact**.
 - `/`: short bio, affiliation, key links, and concise Recent/Active list.
 - `/research`: publications parsed at build time from `src/data/publications.bib`; show available PDF/DOI/code links and a native `<details>` BibTeX disclosure for each entry. BibTeX should remain selectable/copyable without JavaScript.
 - `/teaching`: course pages sourced from Markdown in `src/content/teaching/`; support syllabi, notes, and problem sets.
-- `/projects`: academic projects sourced from `src/data/projects.json`; optional screenshots/videos via `media`, optional interactive demos via `demoComponent`. A separate secondary Personal Projects and Interests section may show explicitly curated `personal` entries and selected legacy miscellany; unclassified repositories stay hidden.
+- `/projects`: curated entries from `src/data/projects.json`, grouped into coursework, professional, and academic work; optional screenshots/videos via `media`, reports via `document`, and interactive demos via `demoComponent`. Repository URLs are optional for projects without public code. Unclassified GitHub repositories stay hidden; personal projects belong in `/misc/` unless a separate project category is intentionally restored.
 - `/cv`: structured HTML CV and a prominent `/cv.pdf` download link. The public PDF is a CV-only extract from the user-supplied AER306 application package; never publish its application letter page.
 - `/contact`: email, Scholar, ORCID, GitHub, and Calendly links.
 - `/misc/`: separate personal sub-site for cooking and small web experiments. It may ship isolated interaction code from `src/components/demos/`, while academic routes remain script-free.
@@ -35,7 +35,7 @@ No biographical facts, publications, project details, affiliations, or dates sho
 - Build-time math via `remark-math` and `rehype-katex`.
 - Keep JavaScript isolated in `src/components/demos/`; only `/misc/` currently mounts playful widgets, while academic routes remain script-free.
 - BibTeX parsing is build-time only.
-- GitHub metadata sync uses `scripts/sync_github.py`, preserving curated categories, titles, summaries, media, demo names, featured flags, and ordering. The original source PDFs and audit notes remain in ignored `ext_artifacts/`; only explicitly selected public assets belong under `public/`.
+- GitHub metadata sync uses `scripts/sync_github.py`, preserving curated titles, summaries, media, reports, categories, demos, featured flags, ordering, and categorized local-only entries. The original source PDFs and audit notes remain in ignored `ext_artifacts/`; only explicitly selected public assets belong under `public/`.
 
 ## Verification checklist
 

@@ -232,7 +232,7 @@ summary {
 .project-media img,
 .project-media video {
   display: block;
-  width: 60%;
+  width: 100%;
   height: auto;
 }
 

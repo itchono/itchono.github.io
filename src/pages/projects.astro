@@ -10,11 +10,11 @@ const courseProjects = projects.filter((project) => project.category === 'course
 const academicProjects = projects.filter((project) => project.category === 'academic').sort(sortByOrder);
 const professionalProjects = projects.filter((project) => project.category === 'professional').sort(sortByOrder);
 ---
-<BaseLayout title="Projects | Mingde Yin" currentPath="/projects" description="Selected academic software and personal projects by Mingde Yin.">
+<BaseLayout title="Projects | Mingde Yin" currentPath="/projects" description="Selected coursework, professional, and academic projects by Mingde Yin.">
   <h1>Projects</h1>
-  <p>Selected software and technical projects. Repository links lead to source code and additional documentation.</p>
+  <p>Selected coursework, professional work, and academic software. Repository and report links are included where available.</p>
 
-  <p class="small note">On this page: <a href="#course_projects">Course projects</a> | <a href="#professional_projects">Professional projects</a> | <a href="#academic_projects">Academic projects</a></p>
+  <p class="small-note">On this page: <a href="#course_projects">Course projects</a> | <a href="#professional_projects">Professional projects</a> | <a href="#academic_projects">Academic projects</a></p>
 
   
   <h2 id="course_projects">Course projects</h2>
@@ -26,7 +26,13 @@ const professionalProjects = projects.filter((project) => project.category === '
         <li>
           <h3>{project.title ?? project.name}</h3>
           {project.summary && <p>{project.summary}</p>}
-          <p><a href={project.url}>Repository</a>{project.language && <> · {project.language}</>}</p>
+          {(project.url || project.language) && (
+            <p>
+              {project.url && <a href={project.url}>Repository</a>}
+              {project.url && project.language && <> · </>}
+              {project.language}
+            </p>
+          )}
           {project.document && <p><a href={project.document.src}>{project.document.description || 'Documentation'}</a></p>}
           {project.media?.map((media) => (
             <figure class="project-media">
@@ -57,7 +63,13 @@ const professionalProjects = projects.filter((project) => project.category === '
         <li>
           <h3>{project.title ?? project.name}</h3>
           {project.summary && <p>{project.summary}</p>}
-          <p><a href={project.url}>Repository</a>{project.language && <> · {project.language}</>}</p>
+          {(project.url || project.language) && (
+            <p>
+              {project.url && <a href={project.url}>Repository</a>}
+              {project.url && project.language && <> · </>}
+              {project.language}
+            </p>
+          )}
           {project.document && <p><a href={project.document.src}>{project.document.description || 'Documentation'}</a></p>}
           {project.media?.map((media) => (
             <figure class="project-media">
@@ -87,7 +99,13 @@ const professionalProjects = projects.filter((project) => project.category === '
         <li>
           <h3>{project.title ?? project.name}</h3>
           {project.summary && <p>{project.summary}</p>}
-          <p><a href={project.url}>Repository</a>{project.language && <> · {project.language}</>}</p>
+          {(project.url || project.language) && (
+            <p>
+              {project.url && <a href={project.url}>Repository</a>}
+              {project.url && project.language && <> · </>}
+              {project.language}
+            </p>
+          )}
           {project.document && <p><a href={project.document.src}>{project.document.description || 'Documentation'}</a></p>}
           {project.media?.map((media) => (
             <figure class="project-media">

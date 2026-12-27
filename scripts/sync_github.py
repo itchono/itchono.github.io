@@ -3,7 +3,7 @@
 
 Usage: python3 scripts/sync_github.py --owner YOUR_GITHUB_USERNAME
 An optional GITHUB_TOKEN environment variable raises GitHub API rate limits.
-Curated title, summary, media, demoComponent, and other local fields are retained.
+Curated fields on matching repositories are retained. Categorized local-only projects (without a GitHub match) are preserved too.
 """
 
 from __future__ import annotations
@@ -18,7 +18,8 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS_PATH = ROOT / "src" / "data" / "projects.json"
-PRESERVED_FIELDS = ("title", "summary", "media", "demoComponent", "category", "featured", "order")
+PRESERVED_FIELDS = ("title", "summary", "media", "demoComponent", "document", "category", "featured", "order")
+CURATED_CATEGORIES = {"coursework", "professional", "academic", "personal"}
 
 
 def fetch_repositories(owner: str, include_forks: bool, include_archived: bool) -> list[dict]:
@@ -68,6 +69,7 @@ def main() -> int:
         item.get("name"): item for item in existing if isinstance(item, dict) and item.get("name")
     }
     synchronized = []
+    synced_names = set()
     for repo in repositories:
         item = {
             "name": repo["name"],
@@ -80,11 +82,25 @@ def main() -> int:
             if field in curated:
                 item[field] = curated[field]
         synchronized.append(item)
+        synced_names.add(repo["name"])
+
+    # Keep categorized, locally curated items that do not correspond to a public GitHub repo.
+    retained_local = [
+        item
+        for item in existing
+        if isinstance(item, dict)
+        and item.get("name") not in synced_names
+        and item.get("category") in CURATED_CATEGORIES
+    ]
+    synchronized.extend(retained_local)
 
     PROJECTS_PATH.write_text(
         json.dumps(synchronized, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    print(f"Wrote {len(synchronized)} public repositories to {PROJECTS_PATH.relative_to(ROOT)}")
+    print(
+        f"Wrote {len(synchronized) - len(retained_local)} public repositories and "
+        f"preserved {len(retained_local)} local projects to {PROJECTS_PATH.relative_to(ROOT)}"
+    )
     return 0
 
 

@@ -14,7 +14,7 @@ export interface Project {
   name: string;
   title?: string;
   summary?: string;
-  url: string;
+  url?: string;
   language?: string | null;
   media?: ProjectMedia[];
   demoComponent?: string;
